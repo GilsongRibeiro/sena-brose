@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reforma Tributária 2027 – SAP Sociedade de Anestesia Paulistano Ltda</title>
+<meta name="claude:search" content="Painel interativo que simula os impostos federais de uma empresa médica do Lucro Presumido em 2026 e 2027, com a troca do PIS/Cofins pela CBS. O leitor ajusta o faturamento e vê quadros comparativos, barras e uma linha do tempo da reforma tributária até 2033.">
+<style>
+  :root{--navy:#1F3864;--navy2:#2E4A7D;--gold:#F2B705;--bg:#F5F7FB;--card:#fff;--ink:#1d2433;--muted:#667085;--red:#C0392B;--green:#1E8449;--grey:#A6ADBB;--line:#E4E7EC}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 4px;font-size:24px;font-weight:600;letter-spacing:.2px}
+  header p{margin:0;opacity:.85;font-size:14px}
+  .tag{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;font-size:12px;margin-top:10px}
+  main{padding:22px 0 40px}
+  .grid{display:grid;gap:14px}
+  .k4{grid-template-columns:repeat(4,1fr)}
+  .k2{grid-template-columns:1.1fr 1fr}
+  @media(max-width:820px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .kpi .lab{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .kpi .val{font-size:24px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .up{color:var(--red)} .down{color:var(--green)}
+  h2{font-size:17px;margin:28px 0 10px;color:var(--navy)}
+  h3{font-size:15px;margin:0 0 10px;color:var(--navy)}
+  .banner{border-radius:12px;padding:12px 16px;font-size:14px;margin-top:14px}
+  .ok{background:#E8F5EC;border:1px solid #BFE3C8}
+  .warn{background:#FDEDEC;border:1px solid #F5C6C1}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  .row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--navy)}
+  .pill{min-width:120px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  button.reset{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--navy)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:600}
+  tr.tot td{font-weight:700;border-top:2px solid var(--navy);border-bottom:none}
+  .bars{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .bar{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:13px}
+  .track{display:flex;flex-direction:column;gap:3px}
+  .b{height:14px;border-radius:4px;transition:width .35s ease;min-width:2px}
+  .b26{background:var(--grey)} .b27{background:var(--navy)}
+  .bl{font-size:11.5px;color:var(--muted);margin-left:6px;white-space:nowrap}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+  .step{background:#F0F4FB;border-radius:12px;padding:12px;text-align:center}
+  .step .n{font-size:22px;font-weight:700;color:var(--navy)}
+  .step .t{font-size:12.5px;color:var(--muted)}
+  .years{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .years button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+  .years button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .acc details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#fff}
+  .acc summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  .acc p{margin:8px 0 2px;color:#344054;font-size:14px}
+  ol.todo{padding-left:20px;margin:0} ol.todo li{margin-bottom:8px}
+  footer{font-size:12px;color:var(--muted);padding:18px 0 30px;border-top:1px solid var(--line)}
+  .muted{color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Reforma Tributária e Lucro Presumido</h1>
+  <p>O que muda nos impostos federais da <strong>SAP Sociedade de Anestesia Paulistano Ltda</strong> em 2027</p>
+  <span class="tag">CNPJ 60.901.758/0001-22 · Estudo de dez/2026 · Lucro Presumido – com equiparação hospitalar</span>
+</div></header>
+<main class="wrap">
+
+  <div class="grid k4">
+    <div class="card kpi"><div class="lab">Tributos federais 2026</div><div class="val" id="k26">–</div><div class="sub">por ano</div></div>
+    <div class="card kpi"><div class="lab">Previsão 2027</div><div class="val" id="k27">–</div><div class="sub">por ano</div></div>
+    <div class="card kpi"><div class="lab">Diferença por mês</div><div class="val up" id="kmes">–</div><div class="sub" id="kano">–</div></div>
+    <div class="card kpi"><div class="lab">Aumento</div><div class="val up" id="kpct">–</div><div class="sub" id="kcarga">–</div></div>
+  </div>
+  <div id="banner" class="banner ok"></div>
+
+  <h2>Simule com os seus números</h2>
+  <div class="grid k2">
+    <div class="card">
+      <h3>Ajuste e veja o resultado na hora</h3>
+      <label>Faturamento médio por mês</label>
+      <div class="row"><input id="fat" type="range"><span class="pill" id="fatv"></span></div>
+      <label>Compras e serviços de outras empresas por mês (geram crédito de CBS)</label>
+      <div class="row"><input id="cmp" type="range"><span class="pill" id="cmpv"></span></div>
+      <label>Alíquota do ISS do município</label>
+      <div class="row"><input id="iss" type="range" min="2" max="5" step="0.5"><span class="pill" id="issv"></span></div>
+      <button class="reset" id="reset">Voltar aos valores reais do 3º trimestre/2026</button>
+      <p class="muted" style="margin-top:12px">Valores iniciais: média de julho a setembro de 2026, tirada dos relatórios fiscais da empresa.</p>
+    </div>
+    <div class="card">
+      <h3>Tributos por ano: 2026 × 2027</h3>
+      <div class="bars" id="bars"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--grey)"></span>2026</span><span><span class="sw" style="background:var(--navy)"></span>2027</span></div>
+    </div>
+  </div>
+
+  <h2>Quadro comparativo anual</h2>
+  <div class="card">
+    <table id="tab">
+      <thead><tr><th>Tributo</th><th>2026</th><th>2027</th><th>Diferença</th><th>%</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted">Mesmo faturamento nos dois anos, para mostrar só o efeito das mudanças na lei. O ISS aparece à parte porque não muda em 2027.</p>
+  </div>
+
+  <h2>Como chegamos ao valor da CBS + IBS</h2>
+  <div class="card">
+    <div class="steps">
+      <div class="step"><div class="n">11,3%</div><div class="t">alíquota cheia em 2027<br>(CBS 11,2% + IBS 0,1%)</div></div>
+      <div class="step"><div class="n">− 60%</div><div class="t">redução da saúde:<br>paga só 40% da alíquota</div></div>
+      <div class="step"><div class="n">4,52%</div><div class="t">alíquota efetiva<br>(11,3% × 40%)</div></div>
+      <div class="step"><div class="n" id="cbsAno">–</div><div class="t">a recolher no ano<br>(já descontados os créditos)</div></div>
+    </div>
+    <p class="muted" style="margin-top:12px">A CBS é “não cumulativa”: o valor pago nas compras de outras empresas (aluguel, sistemas, laboratórios…) vira crédito. Compras de empresas do Simples Nacional geram crédito pequeno.</p>
+  </div>
+
+  <h2>Linha do tempo da reforma</h2>
+  <div class="card">
+    <div class="years" id="years"></div>
+    <div class="grid k2">
+      <div>
+        <table><tbody id="yt"></tbody></table>
+      </div>
+      <div>
+        <h3 id="ytit"></h3>
+        <p id="ytxt" style="margin:0;color:#344054"></p>
+        <p class="muted" style="margin-top:10px">Estimativa sobre o faturamento simulado acima. O IBS completo (2033) foi estimado em 17% de alíquota cheia (6,8% para a saúde); as alíquotas definitivas ainda serão fixadas.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Entenda cada tributo</h2>
+  <div class="acc">
+    <details open><summary>PIS e Cofins – acabam em 2027</summary><p>Contribuições federais sobre o faturamento. No Lucro Presumido somam 3,65% (0,65% + 3%), sem créditos. Hoje costumam ser retidas pelos hospitais e operadoras na hora do pagamento.</p></details>
+    <details><summary>CBS – Contribuição sobre Bens e Serviços (federal)</summary><p>Substitui o PIS e a Cofins a partir de janeiro de 2027. Vem destacada na nota fiscal e desconta o que foi pago nas compras. Para serviços de saúde, a alíquota é reduzida em 60%: 11,2% × 40% = 4,48%.</p></details>
+    <details><summary>IBS – Imposto sobre Bens e Serviços (estados e municípios)</summary><p>Vai substituir o ICMS e o ISS. Em 2027 e 2028 é só um teste de 0,1% (0,04% para a saúde). De 2029 a 2032 cresce aos poucos, enquanto o ISS diminui, e fica completo em 2033.</p></details>
+    <details><summary>ISS – imposto municipal</summary><p>Continua igual até 2028 (2% a 5%). Diminui 10 pontos por ano de 2029 a 2032 e deixa de existir em 2033.</p></details>
+    <details><summary>IRPJ e CSLL – impostos sobre o lucro</summary><p>No Lucro Presumido com equiparação hospitalar, o IRPJ incide sobre 8% do faturamento (15% + 10% sobre o que passar de R$ 60 mil por trimestre) e a CSLL (9%) sobre 12%. A LC 239/2026 aumenta em 20% essa presunção só para a parte do faturamento acima de R$ 1,25 milhão por trimestre (R$ 5 milhões por ano).</p></details>
+  </div>
+
+  <h2>O que recomendamos fazer agora</h2>
+  <div class="card">
+    <ol class="todo">
+      <li><strong>Reserve todo mês o valor da CBS.</strong> Hoje o PIS/Cofins é retido pelo hospital; em 2027 a empresa recebe esse valor e passa a recolher a CBS por conta própria.</li>
+      <li><strong>Revise preços e contratos</strong> com hospitais e operadoras: a CBS vem destacada na nota, e clientes empresas do regime regular aproveitam esse valor como crédito.</li>
+      <li><strong>Prefira fornecedores do regime regular</strong> de CBS/IBS: as compras deles geram crédito e reduzem o imposto a pagar.</li>
+      <li><strong>Confira o código do serviço (NBS)</strong> nas notas com a contabilidade: ele garante a redução de 60% da saúde.</li>
+      <li><strong>Atualize o sistema emissor de notas:</strong> a partir de 2027 os campos de CBS e IBS são obrigatórios.</li>
+    </ol>
+  </div>
+
+  <footer>Estimativa para planejamento, com base no faturamento do 3º trimestre de 2026 e nas regras vigentes em dezembro de 2026 (LC 214/2025, LC 224/2025 e LC 239/2026). A alíquota da CBS ainda depende de resolução do Senado. Não inclui tributos sobre a folha nem sobre a distribuição de lucros. Em caso de dúvidas, fale com a sua equipe de contabilidade.</footer>
+</main>
+<script>
+const D = {"mes": 221590.78, "fin": 25.48, "comp": 0.0, "iss": 0.02, "hosp": true};
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const pct = (v,d=1) => (v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const $ = id => document.getElementById(id);
+const P = {lim:1250000, a26:.10, a27:.20, cbs:.112, ibs:.001, red:.60, cred:.113, pc:.0365, ibsFull:.17};
+const pI = D.hosp ? .08 : .32, pC = D.hosp ? .12 : .32;
+function irq(R,fin,a){const e=Math.max(0,R-P.lim);const b=R*pI+e*pI*a+fin;return b*.15+Math.max(0,b-60000)*.10}
+function csq(R,fin,a){const e=Math.max(0,R-P.lim);return (R*pC+e*pC*a+fin)*.09}
+function calc(mes, comp, iss){
+  const R=mes*3, fin=D.fin, ano=mes*12;
+  const ir26=4*irq(R,fin,P.a26), cs26=4*csq(R,fin,P.a26);
+  const ir27=4*irq(R,fin,P.a27), cs27=csq(R,fin,(2*P.a26+P.a27)/3)+3*csq(R,fin,P.a27);
+  const pc=ano*P.pc, bruto=ano*(P.cbs+P.ibs)*(1-P.red), cr=comp*12*P.cred, cbs=Math.max(0,bruto-cr);
+  const issv=ano*iss;
+  return {ano,ir26,cs26,ir27,cs27,pc,cbs,issv,maj:R>P.lim,
+    t26:pc+ir26+cs26, t27:cbs+ir27+cs27};
+}
+const fat=$('fat'), cmp=$('cmp'), iss=$('iss');
+fat.min=0; fat.max=Math.max(200000,Math.ceil(D.mes*2.5/10000)*10000); fat.step='any';
+cmp.min=0; cmp.max=Math.max(20000,Math.ceil(Math.max(D.comp*4, D.mes*0.2)/1000)*1000); cmp.step='any';
+function reset(){fat.value=D.mes; cmp.value=D.comp; iss.value=D.iss*100; draw()}
+$('reset').onclick=reset;
+[fat,cmp,iss].forEach(e=>e.oninput=draw);
+let year='2027';
+function draw(){
+  const m=+fat.value, c=+cmp.value, i=+iss.value/100;
+  $('fatv').textContent=brl(m); $('cmpv').textContent=brl(c); $('issv').textContent=pct(i,1);
+  const r=calc(m,c,i), dif=r.t27-r.t26;
+  $('k26').textContent=brl(r.t26); $('k27').textContent=brl(r.t27);
+  $('kmes').textContent=(dif>=0?'+ ':'− ')+brl(Math.abs(dif/12)); $('kano').textContent=(dif>=0?'+ ':'− ')+brl(Math.abs(dif))+' no ano';
+  $('kpct').textContent=r.t26? (dif>=0?'+':'')+pct(dif/r.t26):'–';
+  $('kcarga').textContent='carga: '+pct(r.t26/(r.ano||1),2)+' → '+pct(r.t27/(r.ano||1),2)+' do faturamento';
+  $('kmes').className='val '+(dif>=0?'up':'down'); $('kpct').className='val '+(dif>=0?'up':'down');
+  const b=$('banner');
+  if(r.maj){b.className='banner warn';b.innerHTML='<strong>Atenção:</strong> com esse faturamento a empresa passa de R$ 1,25 milhão por trimestre e também é atingida pelo aumento do Lucro Presumido (LC 239/2026).'}
+  else{b.className='banner ok';b.innerHTML='<strong>Boa notícia:</strong> a empresa fatura menos de R$ 5 milhões por ano e <strong>não</strong> é atingida pelo aumento do Lucro Presumido (LC 239/2026). A mudança vem da troca do PIS/Cofins pela CBS.'}
+  const rows=[['PIS + Cofins',r.pc,0],['CBS + IBS',0,r.cbs],['IRPJ',r.ir26,r.ir27],['CSLL',r.cs26,r.cs27]];
+  const mx=Math.max(...rows.map(x=>Math.max(x[1],x[2])),1);
+  $('bars').innerHTML=rows.map(x=>`<div class="bar"><div>${x[0]}</div><div class="track">
+     <div class="row" style="gap:0"><div class="b b26" style="width:${x[1]/mx*80}%"></div><span class="bl">${brl(x[1])}</span></div>
+     <div class="row" style="gap:0"><div class="b b27" style="width:${x[2]/mx*80}%"></div><span class="bl">${brl(x[2])}</span></div></div></div>`).join('');
+  const tb=rows.map(x=>{const d=x[2]-x[1];const p=x[1]?pct(d/x[1]):(x[2]?'novo':'–');return `<tr><td>${x[0]}</td><td>${brl(x[1])}</td><td>${brl(x[2])}</td><td class="${d>0?'up':d<0?'down':''}">${(d>0?'+ ':d<0?'− ':'')+brl(Math.abs(d))}</td><td>${p}</td></tr>`}).join('');
+  const d=r.t27-r.t26;
+  $('tab').querySelector('tbody').innerHTML=tb+`<tr class="tot"><td>Total federal</td><td>${brl(r.t26)}</td><td>${brl(r.t27)}</td><td class="up">${(d>=0?'+ ':'− ')+brl(Math.abs(d))}</td><td>${r.t26?pct(d/r.t26):'–'}</td></tr>`+
+     `<tr><td style="color:var(--muted)">ISS (municipal)</td><td style="color:var(--muted)">${brl(r.issv)}</td><td style="color:var(--muted)">${brl(r.issv)}</td><td style="color:var(--muted)">–</td><td style="color:var(--muted)">–</td></tr>`;
+  $('cbsAno').textContent=brl(r.cbs);
+  drawYear(r,i);
+}
+const TL={'2026':[1,0,0,1],'2027':[0,1,.001/.17,1],'2028':[0,1,.001/.17,1],'2029':[0,1,.1,.9],'2030':[0,1,.2,.8],'2031':[0,1,.3,.7],'2032':[0,1,.4,.6],'2033':[0,1,1,0]};
+const TXT={'2026':'Ano de teste: CBS 0,9% e IBS 0,1% aparecem na nota, mas são compensados. Continua pagando PIS/Cofins e ISS.',
+ '2027':'PIS e Cofins acabam. A CBS entra com alíquota integral (4,48% para a saúde). IBS ainda em teste (0,04%). ISS igual.',
+ '2028':'Igual a 2027.','2029':'Começa a troca do ISS pelo IBS: ISS cai para 90% e o IBS entra com 10%.','2030':'ISS em 80%, IBS em 20%.','2031':'ISS em 70%, IBS em 30%.','2032':'ISS em 60%, IBS em 40%.',
+ '2033':'Fim da transição: ISS extinto e IBS completo. Sobram CBS + IBS (≈ 11% para a saúde, estimado).'};
+$('years').innerHTML=Object.keys(TL).map(y=>`<button data-y="${y}">${y}</button>`).join('');
+$('years').querySelectorAll('button').forEach(b=>b.onclick=()=>{year=b.dataset.y;draw()});
+function drawYear(r,iss){
+  $('years').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.y===year));
+  const [pcF,cbsF,ibsF,issF]=TL[year], ano=r.ano;
+  const pcv=year==='2026'?ano*P.pc:0;
+  const cbsv=cbsF?ano*P.cbs*(1-P.red):0;
+  const ibsv=year==='2027'||year==='2028'?ano*P.ibs*(1-P.red):(year==='2026'?0:ano*P.ibsFull*ibsF*(1-P.red));
+  const issv=ano*iss*issF;
+  const rows=[['PIS + Cofins',pcv],['CBS',cbsv],['IBS',ibsv],['ISS',issv]];
+  const tot=rows.reduce((s,x)=>s+x[1],0);
+  $('yt').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${brl(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Tributos sobre o faturamento</td><td>${brl(tot)}</td></tr><tr><td class="muted">% do faturamento</td><td class="muted">${pct(tot/(ano||1),2)}</td></tr>`;
+  $('ytit').textContent=year; $('ytxt').textContent=TXT[year];
+}
+reset();
+</script>
+</body>
+</html>
