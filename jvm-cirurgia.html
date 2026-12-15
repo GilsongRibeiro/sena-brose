@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reforma Tributária 2027 – J.V.M. – Cirurgia Geral Ltda</title>
-<meta name="claude:search" content="Painel interativo que simula os impostos federais de uma empresa médica do Lucro Presumido em 2026 e 2027, com a troca do PIS/Cofins pela CBS. O leitor ajusta o faturamento e vê quadros comparativos, barras e uma linha do tempo da reforma tributária até 2033.">
+<meta name="claude:search" content="Painel interativo que simula os impostos federais de uma empresa médica do Lucro Presumido em 2026 e 2027, com a troca do PIS/Cofins pela CBS. O leitor ajusta o faturamento e vê quadros comparativos, barras, o ISS fora da base da CBS e uma linha do tempo da reforma tributária até 2033.">
 <style>
   :root{--navy:#1F3864;--navy2:#2E4A7D;--gold:#F2B705;--bg:#F5F7FB;--card:#fff;--ink:#1d2433;--muted:#667085;--red:#C0392B;--green:#1E8449;--grey:#A6ADBB;--line:#E4E7EC}
   *{box-sizing:border-box}
@@ -72,11 +72,12 @@
 <main class="wrap">
 
   <div class="grid k4">
-    <div class="card kpi"><div class="lab">Tributos federais 2026</div><div class="val" id="k26">–</div><div class="sub">por ano</div></div>
-    <div class="card kpi"><div class="lab">Previsão 2027</div><div class="val" id="k27">–</div><div class="sub">por ano</div></div>
+    <div class="card kpi"><div class="lab">Quanto paga hoje (regras de 2026)</div><div class="val" id="k26">–</div><div class="sub">por ano · estimativa, não é o que já foi pago</div></div>
+    <div class="card kpi"><div class="lab">Quanto vai pagar em 2027</div><div class="val" id="k27">–</div><div class="sub">por ano · previsão com as regras novas</div></div>
     <div class="card kpi"><div class="lab">Diferença por mês</div><div class="val up" id="kmes">–</div><div class="sub" id="kano">–</div></div>
     <div class="card kpi"><div class="lab">Aumento</div><div class="val up" id="kpct">–</div><div class="sub" id="kcarga">–</div></div>
   </div>
+  <p class="muted" style="margin:10px 2px 0">Os dois valores usam o <strong>mesmo faturamento</strong>: a média mensal de julho a setembro de 2026 multiplicada por 12. O primeiro mostra quanto a empresa paga num ano inteiro com as regras de hoje (PIS, Cofins, IRPJ e CSLL); <strong>não</strong> é a soma do que já foi pago em 2026. O segundo mostra quanto pagará no ano de 2027 com as regras novas. Assim a diferença mostra só o efeito da mudança na lei.</p>
   <div id="banner" class="banner ok"></div>
 
   <h2>Simule com os seus números</h2>
@@ -85,41 +86,53 @@
       <h3>Ajuste e veja o resultado na hora</h3>
       <label>Faturamento médio por mês</label>
       <div class="row"><input id="fat" type="range"><span class="pill" id="fatv"></span></div>
-      <label>Compras e serviços de outras empresas por mês (geram crédito de CBS)</label>
+      <label>Compras e serviços de outras empresas por mês (geram crédito de CBS; veja abaixo o caso do Simples)</label>
       <div class="row"><input id="cmp" type="range"><span class="pill" id="cmpv"></span></div>
-      <label>Alíquota do ISS do município</label>
-      <div class="row"><input id="iss" type="range" min="2" max="5" step="0.5"><span class="pill" id="issv"></span></div>
+      <label>Alíquota do ISS</label>
+      <div class="row"><span class="pill" id="issv"></span><span class="muted">fixa para serviços médicos: não muda com o faturamento e continua a mesma até 2028</span></div>
       <button class="reset" id="reset">Voltar aos valores reais do 3º trimestre/2026</button>
       <p class="muted" style="margin-top:12px">Valores iniciais: média de julho a setembro de 2026, tirada dos relatórios fiscais da empresa.</p>
     </div>
     <div class="card">
-      <h3>Tributos por ano: 2026 × 2027</h3>
+      <h3>Quanto paga por ano: hoje × a partir de 2027</h3>
+      <p class="muted" style="margin:-4px 0 10px">Cinza: o que a empresa paga num ano com as regras atuais. Azul: o que vai pagar em 2027. Ambos com o faturamento simulado ao lado (estimativa anual, não valores já pagos).</p>
       <div class="bars" id="bars"></div>
-      <div class="legend"><span><span class="sw" style="background:var(--grey)"></span>2026</span><span><span class="sw" style="background:var(--navy)"></span>2027</span></div>
+      <div class="legend"><span><span class="sw" style="background:var(--grey)"></span>Hoje (regras de 2026)</span><span><span class="sw" style="background:var(--navy)"></span>Vai pagar em 2027</span></div>
     </div>
   </div>
 
   <h2>Quadro comparativo anual</h2>
   <div class="card">
     <table id="tab">
-      <thead><tr><th>Tributo</th><th>2026</th><th>2027</th><th>Diferença</th><th>%</th></tr></thead>
+      <thead><tr><th>Tributo</th><th>Paga hoje (por ano)</th><th>Vai pagar em 2027</th><th>Diferença</th><th>%</th></tr></thead>
       <tbody></tbody>
     </table>
-    <p class="muted">Mesmo faturamento nos dois anos, para mostrar só o efeito das mudanças na lei. O ISS aparece à parte porque não muda em 2027.</p>
+    <p class="muted">Valores estimados para um ano inteiro, com o mesmo faturamento nas duas colunas, para mostrar só o efeito das mudanças na lei. Não são os valores já pagos em 2026. O ISS aparece à parte porque não muda em 2027.</p>
   </div>
 
   <h2>Como chegamos ao valor da CBS + IBS</h2>
   <div class="card">
     <div class="steps">
-      <div class="step"><div class="n">11,3%</div><div class="t">alíquota cheia em 2027<br>(CBS 11,2% + IBS 0,1%)</div></div>
+      <div class="step"><div class="n">10,5%</div><div class="t">alíquota cheia em 2027<br>(CBS 10,4% + IBS 0,1%)</div></div>
       <div class="step"><div class="n">− 60%</div><div class="t">redução da saúde:<br>paga só 40% da alíquota</div></div>
-      <div class="step"><div class="n">4,52%</div><div class="t">alíquota efetiva<br>(11,3% × 40%)</div></div>
-      <div class="step"><div class="n" id="cbsAno">–</div><div class="t">a recolher no ano<br>(já descontados os créditos)</div></div>
+      <div class="step"><div class="n">4,20%</div><div class="t">alíquota efetiva<br>(10,5% × 40%)</div></div>
+      <div class="step"><div class="n" id="cbsAno">–</div><div class="t">a recolher no ano<br>(base sem ISS, já com créditos)</div></div>
     </div>
-    <p class="muted" style="margin-top:12px">A CBS é “não cumulativa”: o valor pago nas compras de outras empresas (aluguel, sistemas, laboratórios…) vira crédito. Compras de empresas do Simples Nacional geram crédito pequeno.</p>
+    <div class="grid k2" style="margin-top:14px">
+      <div>
+        <h3>O ISS sai da base, como na nota fiscal</h3>
+        <table><tbody id="baseTab"></tbody></table>
+      </div>
+      <div>
+        <h3>Exemplo: nota fiscal de R$ 10.000</h3>
+        <table><tbody id="nfTab"></tbody></table>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:12px">A CBS é “não cumulativa”: o valor de CBS e IBS que vem na nota das compras de outras empresas (aluguel, sistemas, laboratórios…) vira crédito e é descontado do que a empresa tem a pagar.</p>
+    <div class="banner ok" style="margin-top:8px"><strong>E as compras de empresas do Simples Nacional?</strong> Também geram crédito, mas menor. A empresa do Simples paga a CBS e o IBS dentro da guia única (DAS), com um percentual bem mais baixo que os 10,5% das demais empresas. O crédito de quem compra é exatamente esse valor que veio na nota, por isso costuma ser pequeno. Exemplo: numa compra de R$ 1.000 de uma empresa do regime normal, o crédito é de cerca de R$ 105; se o fornecedor for do Simples, o crédito fica bem menor (de alguns reais a poucas dezenas de reais, conforme a faixa de faturamento dele). O fornecedor do Simples pode optar por pagar a CBS e o IBS “por fora”, como as demais empresas, e aí o crédito passa a ser integral. Nesta simulação, para não superestimar, consideramos só o crédito das compras de empresas do regime normal.</div>
   </div>
 
-  <h2>Linha do tempo da reforma</h2>
+  <h2>Linha do tempo: quanto vai pagar em cada ano</h2>
   <div class="card">
     <div class="years" id="years"></div>
     <div class="grid k2">
@@ -129,7 +142,7 @@
       <div>
         <h3 id="ytit"></h3>
         <p id="ytxt" style="margin:0;color:#344054"></p>
-        <p class="muted" style="margin-top:10px">Estimativa sobre o faturamento simulado acima. O IBS completo (2033) foi estimado em 17% de alíquota cheia (6,8% para a saúde); as alíquotas definitivas ainda serão fixadas.</p>
+        <p class="muted" style="margin-top:10px">Previsão de quanto a empresa vai pagar no ano escolhido, só dos tributos sobre o faturamento (sem IRPJ e CSLL), mantendo o faturamento simulado acima. Não são valores já pagos. O IBS completo (2033) foi estimado em 17% de alíquota cheia (6,8% para a saúde); as alíquotas definitivas ainda serão fixadas.</p>
       </div>
     </div>
   </div>
@@ -137,9 +150,9 @@
   <h2>Entenda cada tributo</h2>
   <div class="acc">
     <details open><summary>PIS e Cofins – acabam em 2027</summary><p>Contribuições federais sobre o faturamento. No Lucro Presumido somam 3,65% (0,65% + 3%), sem créditos. Hoje costumam ser retidas pelos hospitais e operadoras na hora do pagamento.</p></details>
-    <details><summary>CBS – Contribuição sobre Bens e Serviços (federal)</summary><p>Substitui o PIS e a Cofins a partir de janeiro de 2027. Vem destacada na nota fiscal e desconta o que foi pago nas compras. Para serviços de saúde, a alíquota é reduzida em 60%: 11,2% × 40% = 4,48%.</p></details>
+    <details><summary>CBS – Contribuição sobre Bens e Serviços (federal)</summary><p>Substitui o PIS e a Cofins a partir de janeiro de 2027. Vem destacada na nota fiscal e desconta o que foi pago nas compras. Para serviços de saúde, a alíquota é reduzida em 60%: 10,4% × 40% = 4,16%. Durante a transição, o ISS não entra na base: a CBS é calculada sobre o valor da nota menos o ISS.</p></details>
     <details><summary>IBS – Imposto sobre Bens e Serviços (estados e municípios)</summary><p>Vai substituir o ICMS e o ISS. Em 2027 e 2028 é só um teste de 0,1% (0,04% para a saúde). De 2029 a 2032 cresce aos poucos, enquanto o ISS diminui, e fica completo em 2033.</p></details>
-    <details><summary>ISS – imposto municipal</summary><p>Continua igual até 2028 (2% a 5%). Diminui 10 pontos por ano de 2029 a 2032 e deixa de existir em 2033.</p></details>
+    <details><summary>ISS – imposto municipal</summary><p>Para os serviços médicos da empresa, a alíquota é de 2% e continua a mesma até 2028. Diminui 10 pontos por ano de 2029 a 2032 e deixa de existir em 2033.</p></details>
     <details><summary>IRPJ e CSLL – impostos sobre o lucro</summary><p>No Lucro Presumido com equiparação hospitalar, o IRPJ incide sobre 8% do faturamento (15% + 10% sobre o que passar de R$ 60 mil por trimestre) e a CSLL (9%) sobre 12%. A LC 239/2026 aumenta em 20% essa presunção só para a parte do faturamento acima de R$ 1,25 milhão por trimestre (R$ 5 milhões por ano).</p></details>
   </div>
 
@@ -154,14 +167,15 @@
     </ol>
   </div>
 
-  <footer>Estimativa para planejamento, com base no faturamento do 3º trimestre de 2026 e nas regras vigentes em dezembro de 2026 (LC 214/2025, LC 224/2025 e LC 239/2026). A alíquota da CBS ainda depende de resolução do Senado. Não inclui tributos sobre a folha nem sobre a distribuição de lucros. Em caso de dúvidas, fale com a sua equipe de contabilidade.</footer>
+  <footer>Estimativa para planejamento, com base no faturamento do 3º trimestre de 2026 e nas regras vigentes em dezembro de 2026 (LC 214/2025, LC 224/2025 e LC 239/2026). Alíquota de referência da CBS de 10,5% aprovada pelo Senado em 09/12/2026. Não inclui tributos sobre a folha nem sobre a distribuição de lucros. Em caso de dúvidas, fale com a sua equipe de contabilidade.</footer>
 </main>
 <script>
 const D = {"mes": 380498.21, "fin": 5268.38, "comp": 0.0, "iss": 0.02, "hosp": true};
+const brl2 = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const pct = (v,d=1) => (v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const $ = id => document.getElementById(id);
-const P = {lim:1250000, a26:.10, a27:.20, cbs:.112, ibs:.001, red:.60, cred:.113, pc:.0365, ibsFull:.17};
+const P = {lim:1250000, a26:.10, a27:.20, cbs:.104, ibs:.001, red:.60, cred:.105, pc:.0365, ibsFull:.17};
 const pI = D.hosp ? .08 : .32, pC = D.hosp ? .12 : .32;
 function irq(R,fin,a){const e=Math.max(0,R-P.lim);const b=R*pI+e*pI*a+fin;return b*.15+Math.max(0,b-60000)*.10}
 function csq(R,fin,a){const e=Math.max(0,R-P.lim);return (R*pC+e*pC*a+fin)*.09}
@@ -169,20 +183,20 @@ function calc(mes, comp, iss){
   const R=mes*3, fin=D.fin, ano=mes*12;
   const ir26=4*irq(R,fin,P.a26), cs26=4*csq(R,fin,P.a26);
   const ir27=4*irq(R,fin,P.a27), cs27=csq(R,fin,(2*P.a26+P.a27)/3)+3*csq(R,fin,P.a27);
-  const pc=ano*P.pc, bruto=ano*(P.cbs+P.ibs)*(1-P.red), cr=comp*12*P.cred, cbs=Math.max(0,bruto-cr);
-  const issv=ano*iss;
-  return {ano,ir26,cs26,ir27,cs27,pc,cbs,issv,maj:R>P.lim,
+  const issv=ano*iss, base=ano-issv;
+  const pc=ano*P.pc, bruto=base*(P.cbs+P.ibs)*(1-P.red), cr=comp*12*P.cred, cbs=Math.max(0,bruto-cr);
+  return {ano,base,bruto,ir26,cs26,ir27,cs27,pc,cbs,issv,maj:R>P.lim,
     t26:pc+ir26+cs26, t27:cbs+ir27+cs27};
 }
-const fat=$('fat'), cmp=$('cmp'), iss=$('iss');
+const fat=$('fat'), cmp=$('cmp');
 fat.min=0; fat.max=Math.max(200000,Math.ceil(D.mes*2.5/10000)*10000); fat.step='any';
 cmp.min=0; cmp.max=Math.max(20000,Math.ceil(Math.max(D.comp*4, D.mes*0.2)/1000)*1000); cmp.step='any';
-function reset(){fat.value=D.mes; cmp.value=D.comp; iss.value=D.iss*100; draw()}
+function reset(){fat.value=D.mes; cmp.value=D.comp; draw()}
 $('reset').onclick=reset;
-[fat,cmp,iss].forEach(e=>e.oninput=draw);
+[fat,cmp].forEach(e=>e.oninput=draw);
 let year='2027';
 function draw(){
-  const m=+fat.value, c=+cmp.value, i=+iss.value/100;
+  const m=+fat.value, c=+cmp.value, i=D.iss;
   $('fatv').textContent=brl(m); $('cmpv').textContent=brl(c); $('issv').textContent=pct(i,1);
   const r=calc(m,c,i), dif=r.t27-r.t26;
   $('k26').textContent=brl(r.t26); $('k27').textContent=brl(r.t27);
@@ -200,14 +214,17 @@ function draw(){
      <div class="row" style="gap:0"><div class="b b27" style="width:${x[2]/mx*80}%"></div><span class="bl">${brl(x[2])}</span></div></div></div>`).join('');
   const tb=rows.map(x=>{const d=x[2]-x[1];const p=x[1]?pct(d/x[1]):(x[2]?'novo':'–');return `<tr><td>${x[0]}</td><td>${brl(x[1])}</td><td>${brl(x[2])}</td><td class="${d>0?'up':d<0?'down':''}">${(d>0?'+ ':d<0?'− ':'')+brl(Math.abs(d))}</td><td>${p}</td></tr>`}).join('');
   const d=r.t27-r.t26;
-  $('tab').querySelector('tbody').innerHTML=tb+`<tr class="tot"><td>Total federal</td><td>${brl(r.t26)}</td><td>${brl(r.t27)}</td><td class="up">${(d>=0?'+ ':'− ')+brl(Math.abs(d))}</td><td>${r.t26?pct(d/r.t26):'–'}</td></tr>`+
+  $('tab').querySelector('tbody').innerHTML=tb+`<tr class="tot"><td>Total federal</td><td>${brl(r.t26)}</td><td>${brl(r.t27)}</td><td class="${d>=0?'up':'down'}">${(d>=0?'+ ':'− ')+brl(Math.abs(d))}</td><td>${r.t26?pct(d/r.t26):'–'}</td></tr>`+
      `<tr><td style="color:var(--muted)">ISS (municipal)</td><td style="color:var(--muted)">${brl(r.issv)}</td><td style="color:var(--muted)">${brl(r.issv)}</td><td style="color:var(--muted)">–</td><td style="color:var(--muted)">–</td></tr>`;
   $('cbsAno').textContent=brl(r.cbs);
+  $('baseTab').innerHTML=`<tr><td>Faturamento no ano</td><td>${brl(r.ano)}</td></tr><tr><td>(−) ISS (${pct(i,1)})</td><td>− ${brl(r.issv)}</td></tr><tr class="tot"><td>Base da CBS + IBS</td><td>${brl(r.base)}</td></tr><tr><td>CBS + IBS (4,20% da base)</td><td>${brl(r.bruto)}</td></tr><tr><td class="muted">Alíquota efetiva sobre o faturamento</td><td class="muted">${pct(r.bruto/(r.ano||1),2)}</td></tr>`;
+  const nfi=10000*i, nfb=10000-nfi, nfc=nfb*(P.cbs+P.ibs)*(1-P.red);
+  $('nfTab').innerHTML=`<tr><td>Valor do serviço</td><td>${brl2(10000)}</td></tr><tr><td>(−) ISS (${pct(i,1)})</td><td>− ${brl2(nfi)}</td></tr><tr class="tot"><td>Base da CBS + IBS</td><td>${brl2(nfb)}</td></tr><tr><td>CBS + IBS (4,20%)</td><td>${brl2(nfc)}</td></tr><tr><td class="muted">Hoje: PIS + Cofins (3,65% do valor cheio)</td><td class="muted">${brl2(365)}</td></tr>`;
   drawYear(r,i);
 }
 const TL={'2026':[1,0,0,1],'2027':[0,1,.001/.17,1],'2028':[0,1,.001/.17,1],'2029':[0,1,.1,.9],'2030':[0,1,.2,.8],'2031':[0,1,.3,.7],'2032':[0,1,.4,.6],'2033':[0,1,1,0]};
 const TXT={'2026':'Ano de teste: CBS 0,9% e IBS 0,1% aparecem na nota, mas são compensados. Continua pagando PIS/Cofins e ISS.',
- '2027':'PIS e Cofins acabam. A CBS entra com alíquota integral (4,48% para a saúde). IBS ainda em teste (0,04%). ISS igual.',
+ '2027':'PIS e Cofins acabam. A CBS entra com alíquota integral (4,16% para a saúde, sobre o faturamento menos o ISS). IBS ainda em teste (0,04%). ISS igual.',
  '2028':'Igual a 2027.','2029':'Começa a troca do ISS pelo IBS: ISS cai para 90% e o IBS entra com 10%.','2030':'ISS em 80%, IBS em 20%.','2031':'ISS em 70%, IBS em 30%.','2032':'ISS em 60%, IBS em 40%.',
  '2033':'Fim da transição: ISS extinto e IBS completo. Sobram CBS + IBS (≈ 11% para a saúde, estimado).'};
 $('years').innerHTML=Object.keys(TL).map(y=>`<button data-y="${y}">${y}</button>`).join('');
@@ -216,13 +233,13 @@ function drawYear(r,iss){
   $('years').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.y===year));
   const [pcF,cbsF,ibsF,issF]=TL[year], ano=r.ano;
   const pcv=year==='2026'?ano*P.pc:0;
-  const cbsv=cbsF?ano*P.cbs*(1-P.red):0;
-  const ibsv=year==='2027'||year==='2028'?ano*P.ibs*(1-P.red):(year==='2026'?0:ano*P.ibsFull*ibsF*(1-P.red));
-  const issv=ano*iss*issF;
+  const issv=ano*iss*issF, bse=ano-issv;
+  const cbsv=cbsF?bse*P.cbs*(1-P.red):0;
+  const ibsv=year==='2027'||year==='2028'?bse*P.ibs*(1-P.red):(year==='2026'?0:bse*P.ibsFull*ibsF*(1-P.red));
   const rows=[['PIS + Cofins',pcv],['CBS',cbsv],['IBS',ibsv],['ISS',issv]];
   const tot=rows.reduce((s,x)=>s+x[1],0);
-  $('yt').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${brl(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Tributos sobre o faturamento</td><td>${brl(tot)}</td></tr><tr><td class="muted">% do faturamento</td><td class="muted">${pct(tot/(ano||1),2)}</td></tr>`;
-  $('ytit').textContent=year; $('ytxt').textContent=TXT[year];
+  $('yt').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${brl(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total no ano (tributos sobre o faturamento)</td><td>${brl(tot)}</td></tr><tr><td class="muted">% do faturamento</td><td class="muted">${pct(tot/(ano||1),2)}</td></tr>`;
+  $('ytit').textContent=year==='2026'?'2026: quanto paga hoje (por ano)':'Previsão: quanto vai pagar em '+year; $('ytxt').textContent=TXT[year];
 }
 reset();
 </script>
